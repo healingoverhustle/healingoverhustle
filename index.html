@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Over Hustle - Ellie Schnabel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6b73ff;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #6b73ff;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(107, 115, 255, 0.1) 0%, rgba(255, 255, 255, 0.3) 100%);
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #555;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #6b73ff 0%, #9b59b6 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(107, 115, 255, 0.3);
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+        
+        .values {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .value-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .value-card h3 {
+            color: #6b73ff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .services {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .service-card p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .certifications {
+            background: rgba(107, 115, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        
+        .certifications h3 {
+            color: #6b73ff;
+            margin-bottom: 1rem;
+        }
+        
+        .certifications ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .certifications li {
+            background: rgba(255, 255, 255, 0.8);
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border-left: 4px solid #6b73ff;
+        }
+        
+        .contact {
+            background: linear-gradient(135deg, #6b73ff 0%, #9b59b6 100%);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 3rem;
+        }
+        
+        .contact h2 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(107, 115, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            left: 80%;
+            animation-delay: 5s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 40px;
+            height: 40px;
+            left: 50%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">@healing_over_hustle</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Healing Over Hustle</h1>
+                <p>Transform your relationship with fitness through nervous system regulation, gentle movement, and sustainable habits. Create a vibrant life from a place of healing, not hustling.</p>
+                <a href="#services" class="cta-button">Start Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" class="section">
+        <div class="container">
+            <div class="values">
+                <h2>My Approach</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h3>🧘‍♀️ Mental & Emotional Health First</h3>
+                        <p>Every movement practice begins with nervous system awareness and emotional safety.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>🛡️ Safe & Non-Judgmental</h3>
+                        <p>A healing space for injury recovery, eating disorder rehabilitation, and body acceptance. I also have specialized experience with assisted stretching techniques.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>🧬 Science-Based Results</h3>
+                        <p>Evidence-backed programming tailored to your unique needs and healing journey.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>🌱 Youth Foundation Building</h3>
+                        <p>Empowering young athletes and parents with injury prevention and healthy movement patterns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <div class="services">
+                <h2>Digital Wellness Programs</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>🌿 Nervous System Reset Guide</h3>
+                        <p>Comprehensive digital guide combining breathwork, gentle movement, and nervous system regulation techniques. Perfect for overwhelmed minds and stressed bodies.</p>
+                        <div class="service-price">$39</div>
+                        <a href="#contact" class="cta-button" style="background: rgba(255,255,255,0.2);">Get Started</a>
+                    </div>
+                    <div class="service-card">
+                        <h3>📅 Monthly Wellness Calendar</h3>
+                        <p>Daily movement tips, pause reminders, and nourishing meal ideas delivered to your inbox. Build sustainable habits one day at a time.</p>
+                        <div class="service-price">$27/month</div>
+                        <a href="#contact" class="cta-button" style="background: rgba(255,255,255,0.2);">Subscribe</a>
+                    </div>
+                    <div class="service-card">
+                        <h3>💪 Custom Movement Programs</h3>
+                        <p>Personalized 4-week programs focusing on your specific goals, injuries, and lifestyle needs.</p>
+                        <div class="service-price">Starting at $197</div>
+                        <a href="#contact" class="cta-button" style="background: rgba(255,255,255,0.2);">Inquire</a>
+                    </div>
+                    <div class="service-card">
+                        <h3>👥 Personal Training</h3>
+                        <p>In-person or virtual one-on-one sessions. Available in the North-Metro Minneapolis area.</p>
+                        <div class="service-price">$85/hour</div>
+                        <a href="#contact" class="cta-button" style="background: rgba(255,255,255,0.2);">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about">
+                <h2>Meet Ellie</h2>
+                <div class="about-content">
+                    <div class="certifications">
+                        <h3>Certifications & Credentials</h3>
+                        <ul>
+                            <li>NASM Certified Personal Trainer</li>
+                            <li>NASM Certified Nutrition Coach</li>
+                            <li>NASM Corrective Exercise Specialist</li>
+                            <li>CPR/AED Certified</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">My journey into fitness began through my own healing. After recovering from two major spinal injuries, I discovered the profound connection between nervous system health and physical wellness.</p>
+                        
+                        <p style="margin-bottom: 1.5rem;">Through evidence-based training, proper nutrition, and nervous system regulation, I not only rebuilt my bone density and strength but completed a half marathon in 2024. This personal transformation sparked my mission to help others heal their relationship with movement and their bodies.</p>
+                        
+                        <p>I believe that sustainable fitness comes from a place of self-compassion, not self-punishment. Whether you're recovering from injury, healing from an eating disorder, or simply wanting to feel more at peace in your body, I'm here to guide you with science-backed methods and infinite patience.</p>
+                        
+                        <p style="margin-top: 1.5rem; font-style: italic; color: #6b73ff; font-weight: 500;">Remember: the goal is freedom, not flexing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact">
+                <h2>Ready to Choose Healing Over Hustle?</h2>
+                <p>Let's create a movement practice that nourishes your nervous system and honors your healing journey.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>ellieschnabel00@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📱 Phone</h3>
+                        <p>(651) 346-8352</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📍 Location</h3>
+                        <p>North-Metro Minneapolis</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📸 Instagram</h3>
+                        <p>@healing_over_hustle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ellie Schnabel - Healing Over Hustle. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
